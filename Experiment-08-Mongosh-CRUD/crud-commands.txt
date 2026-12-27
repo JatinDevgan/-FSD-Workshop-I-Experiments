@@ -1,0 +1,35 @@
+// Run these commands inside mongosh after confirming deletion of the Exp 07 sample record.
+use studentDB
+
+// Step 1: Clear the Experiment 07 sample document (run ONLY after confirming)
+// db.students.deleteMany({})
+
+// Step 2: Insert five student records (CSE101-CSE105)
+db.students.insertMany([
+  { rollNo: "CSE101", name: "Aarav", age: 20, branch: "CSE" },
+  { rollNo: "CSE102", name: "Diya", age: 21, branch: "CSE" },
+  { rollNo: "CSE103", name: "Kabir", age: 22, branch: "IT" },
+  { rollNo: "CSE104", name: "Meera", age: 19, branch: "ELCE" },
+  { rollNo: "CSE105", name: "Rohan", age: 23, branch: "IT" }
+])
+
+// Step 3: View all five documents
+db.students.find()
+
+// Step 4: Find students older than 20 (returns Diya, Kabir, and Rohan)
+db.students.find({ age: { $gt: 20 } })
+
+// Step 5: Update Diya's age (CSE102) to 22 using $set
+db.students.updateOne(
+  { rollNo: "CSE102" },
+  { $set: { age: 22 } }
+)
+
+// Step 6: Verify updated document
+db.students.findOne({ rollNo: "CSE102" })
+
+// Step 7: Delete one student by roll number (CSE104)
+db.students.deleteOne({ rollNo: "CSE104" })
+
+// Step 8: Verify four remaining student documents
+db.students.find()
