@@ -1,0 +1,15 @@
+{
+  "name": "experiment-10-student-api",
+  "version": "1.0.0",
+  "description": "Clean Student REST API (Express + MongoDB) structured for GitHub submission",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  }
+}
